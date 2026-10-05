@@ -98,16 +98,47 @@ function getAssistantSystemPrompt() {
   return prompt;
 }
 
-async function sendToGemini(body) {
-  let res = await fetch(geminiEndpoint(GEMINI_PRIMARY_MODEL), {
+async function sendToGemini(body, preferredModel = GEMINI_PRIMARY_MODEL) {
+  const localKey = getGeminiApiKey();
+
+  // 1. Primary: Use secure serverless proxy (/api/gemini) on Vercel
+  try {
+    const proxyHeaders = { 'Content-Type': 'application/json' };
+    if (localKey) proxyHeaders['x-gemini-key'] = localKey;
+
+    const proxyRes = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: proxyHeaders,
+      body: JSON.stringify({ model: preferredModel, body })
+    });
+
+    // If proxy exists and handled the request (404 means running on local static web server without /api)
+    if (proxyRes.status !== 404) {
+      return proxyRes;
+    }
+  } catch (proxyErr) {
+    console.warn('Backend proxy /api/gemini unreachable, checking for local key...', proxyErr);
+  }
+
+  // 2. Fallback: Direct client-side call (for local dev with config.js or in-browser key)
+  if (!localKey) {
+    return {
+      ok: false,
+      status: 401,
+      json: async () => ({
+        error: { message: 'Gemini API key is not configured. Please add GEMINI_API_KEY in Vercel or configure in Settings.' }
+      })
+    };
+  }
+
+  let res = await fetch(geminiEndpoint(preferredModel), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
 
-  // If primary model has high server load (503/429) or not found (404), fall back smoothly
   if ((res.status === 503 || res.status === 429 || res.status === 404) && GEMINI_FALLBACK_MODEL) {
-    console.warn(`Primary model ${GEMINI_PRIMARY_MODEL} returned ${res.status}. Retrying with ${GEMINI_FALLBACK_MODEL}...`);
+    console.warn(`Primary model ${preferredModel} returned ${res.status}. Retrying with ${GEMINI_FALLBACK_MODEL}...`);
     res = await fetch(geminiEndpoint(GEMINI_FALLBACK_MODEL), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -119,11 +150,6 @@ async function sendToGemini(body) {
 }
 
 async function callGemini(userMessage) {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
-    return 'The AI assistant is not configured yet. Please add your Gemini API key in config.js or in Settings to enable real-time responses.';
-  }
-
   chatHistory.push({ role: 'user', parts: [{ text: userMessage }] });
 
   const body = {
@@ -144,7 +170,9 @@ async function callGemini(userMessage) {
       console.error('Gemini API error:', res.status, err);
       chatHistory.pop();
       if (res.status === 400) return 'There was a problem with the request. Please try rephrasing.';
-      if (res.status === 403 || res.status === 401) return 'API key is invalid or missing permissions. Please check your Gemini API key in app.js.';
+      if (res.status === 403 || res.status === 401) {
+        return 'Gemini API key is not configured or unauthorized. Please set GEMINI_API_KEY in Vercel Environment Variables or enter your personal key in Settings.';
+      }
       if (res.status === 429) return 'The AI is receiving many requests right now. Please wait a moment and try again.';
       return 'Something went wrong connecting to the assistant. Please try again.';
     }
@@ -1171,7 +1199,6 @@ $('#ranz').onclick = async () => {
   const st = $('#rst'), f = $('#file').files[0], t = $('#rtxt').value.trim();
   if (!f && !t) { st.textContent = 'Add a photo or paste some text first.'; return }
   if (!$('#rcons').checked) { st.textContent = 'Please tick the consent box first.'; return }
-  if (!getGeminiApiKey()) { st.textContent = 'AI record reading requires a Gemini API key. Please add one in config.js or in Settings.'; return }
 
   let imageData = null;
   if (f) {
@@ -1198,7 +1225,12 @@ $('#ranz').onclick = async () => {
     };
 
     const res = await sendToGemini(body);
-    if (!res.ok) throw new Error('API error: ' + res.status);
+    if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
+        throw new Error('Gemini API key is not configured or unauthorized. Please set GEMINI_API_KEY in Vercel or in Settings.');
+      }
+      throw new Error('API error: ' + res.status);
+    }
     const data = await res.json();
     const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!raw) throw new Error('No response');
@@ -1236,7 +1268,7 @@ $('#ranz').onclick = async () => {
     st.appendChild(askAssistantBtn);
   } catch (e) {
     console.error('Record reading error:', e);
-    st.textContent = 'Could not read this record. Try a clearer photo or paste the text instead.';
+    st.textContent = e.message && e.message.includes('Gemini') ? e.message : 'Could not read this record. Try a clearer photo or paste the text instead.';
   }
   $('#ranz').disabled = false;
 };

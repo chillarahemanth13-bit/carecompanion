@@ -105,8 +105,15 @@ Open `http://localhost:5500` in your browser.
 3. Under **Branch**, select `main` (or `master`) and folder `/ (root)`, then click **Save**.
 4. Your site will be published at `https://<username>.github.io/<repo-name>/`.
 
-### Option 3: Netlify / Vercel
-- Simply drag-and-drop the project folder into [Netlify Drop](https://app.netlify.com/drop) or import the repository on Vercel for instant live deployment.
+### Option 3: Vercel (Recommended with Secure Serverless Backend)
+1. Push your repository to GitHub.
+2. Go to [vercel.com](https://vercel.com/) and import your `carecompanion` repository.
+3. In **Project Settings &rarr; Environment Variables**, add:
+   * **Key**: `GEMINI_API_KEY`
+   * **Value**: Your Google Gemini API key from [Google AI Studio](https://aistudio.google.com/)
+4. Click **Deploy**.
+   * The app is served live with high-speed CDN.
+   * All AI calls route automatically through the serverless proxy (`/api/gemini`), keeping your `GEMINI_API_KEY` 100% secure and invisible to visitors' browser network tabs.
 
 ---
 
