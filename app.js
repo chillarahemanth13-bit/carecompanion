@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 let S = { user: null, rem: [], rec: [] };
 
 // ── Gemini API configuration ──────────────────────────────────────
-const DEFAULT_GEMINI_KEY = typeof atob !== 'undefined' ? atob('QVEuQWI4Uk42TGZXbnBUdVRpeXJLY2xvQWlpQmpXRENVVkFlQmZuQ2o1azlDS0xZNm8yVEE=') : '';
+const DEFAULT_GEMINI_KEY = '';
 const getGeminiApiKey = () => {
   if (typeof window !== 'undefined' && window.APP_CONFIG && window.APP_CONFIG.GEMINI_API_KEY && !window.APP_CONFIG.GEMINI_API_KEY.includes('YOUR_GEMINI_API_KEY')) {
     return window.APP_CONFIG.GEMINI_API_KEY;
@@ -837,7 +837,7 @@ if (gmResetBtn) {
     localStorage.removeItem('cc_gemini_key');
     $('#gmKey').value = '';
     closeGeminiModal();
-    toast('Gemini key reset to project default.');
+    toast('Gemini key cleared.');
   };
 }
 

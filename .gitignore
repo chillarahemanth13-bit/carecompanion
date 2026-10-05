@@ -2,6 +2,7 @@
 .env
 .env.*
 *.local
+config.js
 
 # Operating System files
 .DS_Store
