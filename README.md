@@ -117,6 +117,16 @@ Open `http://localhost:5500` in your browser.
 
 ---
 
+## The Team & Creators
+
+CareCompanion is designed, built, and maintained by:
+
+- **Chillara Hemanth Kumar**: Co-Founder & Lead Systems / AI Architect
+- **Vennapusa Purushotham**: Co-Founder & Full-Stack Engineer
+- **Maddukuri Kashyap**: Co-Founder & UI/UX / Health Systems Specialist
+
+---
+
 ## Medical Disclaimer
 
 CareCompanion provides general wellness information, lifestyle reminders, and emotional calm. It is **not** a substitute for professional medical advice, clinical diagnosis, or treatment. 

@@ -198,8 +198,59 @@ async function callGemini(userMessage) {
   }
 }
 
-const show = id => { $$('.view').forEach(v => v.classList.toggle('on', v.id === id)); window.scrollTo(0, 0) };
-$$('[data-go]').forEach(b => b.onclick = e => { e.preventDefault(); show(b.dataset.go) });
+const show = id => {
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  window.scrollTo(0, 0);
+  if (id === 'about') {
+    updateAboutNav();
+  }
+};
+
+function updateAboutNav() {
+  const backBtn = $('#aboutBackBtn');
+  const actionBtn = $('#aboutActionBtn');
+  const ctaPrimary = $('#aboutCtaPrimary');
+  const isLoggedIn = Boolean(currentUser || (S && S.user && S.user !== 'Friend' && S.email));
+
+  if (backBtn) {
+    if (isLoggedIn) {
+      backBtn.textContent = '← Back to App';
+      backBtn.dataset.go = 'app';
+    } else {
+      backBtn.textContent = '← Back to Home';
+      backBtn.dataset.go = 'landing';
+    }
+  }
+
+  if (actionBtn) {
+    if (isLoggedIn) {
+      actionBtn.textContent = 'Open App';
+      actionBtn.dataset.go = 'app';
+    } else {
+      actionBtn.textContent = 'Sign In';
+      actionBtn.dataset.go = 'auth';
+    }
+  }
+
+  if (ctaPrimary) {
+    if (isLoggedIn) {
+      ctaPrimary.textContent = 'Open Health Dashboard';
+      ctaPrimary.dataset.go = 'app';
+    } else {
+      ctaPrimary.textContent = 'Get Started with CareCompanion';
+      ctaPrimary.dataset.go = 'auth';
+    }
+  }
+}
+
+// Global click delegation for [data-go]
+document.addEventListener('click', e => {
+  const target = e.target.closest('[data-go]');
+  if (target) {
+    e.preventDefault();
+    show(target.dataset.go);
+  }
+});
 
 // ── Auth: Firebase Email + Password Authentication ────────────────
 let mode = 'in';
@@ -391,6 +442,8 @@ const guestBtn = $('#guestBtn');
 if (guestBtn) guestBtn.onclick = loginAsGuest;
 const landingGuestBtn = $('#landingGuestBtn');
 if (landingGuestBtn) landingGuestBtn.onclick = loginAsGuest;
+const aboutCtaGuest = $('#aboutCtaGuest');
+if (aboutCtaGuest) aboutCtaGuest.onclick = loginAsGuest;
 
 $('#del').onclick = async () => {
   if (!confirm('Are you sure you want to delete your account and all saved records, prescriptions, and chats from Firebase? This cannot be undone.')) return;
