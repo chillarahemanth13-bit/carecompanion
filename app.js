@@ -516,7 +516,8 @@ if (landingGuestBtn) landingGuestBtn.onclick = loginAsGuest;
 const aboutCtaGuest = $('#aboutCtaGuest');
 if (aboutCtaGuest) aboutCtaGuest.onclick = loginAsGuest;
 
-$('#del').onclick = async () => {
+const delBtn = $('#del');
+if (delBtn) delBtn.onclick = async () => {
   if (!confirm('Are you sure you want to delete your account and all saved records, prescriptions, and chats from Firebase? This cannot be undone.')) return;
   try {
     if (currentUser && db) {
