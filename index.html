@@ -16,6 +16,24 @@
 
 <body>
 
+  <!-- COLLAPSIBLE NAV DRAWER (Landing & About Mobile/Tablet) -->
+  <div id="navDrawerBackdrop" class="nav-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Site navigation" aria-hidden="true">
+    <div class="nav-drawer-head">
+      <span class="logo" data-go="landing" role="button" tabindex="0"><i class="dot"></i>CareCompanion</span>
+      <button type="button" id="navDrawerClose" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="nav-drawer-links">
+      <button type="button" class="drawer-link" data-go="landing">Home</button>
+      <button type="button" class="drawer-link" data-go="about">About Us</button>
+      <button type="button" class="drawer-link accent" id="drawerAuthBtn" data-go="auth">Sign in</button>
+      <button type="button" class="drawer-link" id="drawerGuestBtn">Explore as Guest</button>
+    </div>
+    <div class="nav-drawer-foot">
+      <button class="drawer-link theme-toggle-side" type="button" data-theme-toggle data-theme-label="1" aria-label="Switch to dark theme"></button>
+    </div>
+  </aside>
+
   <!-- LANDING -->
   <div id="landing" class="view on">
     <div id="bar"></div><button id="hint" data-jump><span class="hl"></span>Scroll to log in</button>
@@ -29,6 +47,12 @@
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
           <button class="nav-btn" data-go="about">About Us</button>
           <button class="btn sun sm" id="landingNavAuthBtn" data-go="auth">Sign in</button>
+        </div>
+        <div class="nav-mob-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+          <button class="nav-burger" type="button" data-nav-open aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
         </div>
       </nav>
       <section class="story" id="story">
@@ -225,8 +249,26 @@
 
   <!-- APP -->
   <div id="app" class="view">
-    <div class="app">
-      <aside class="side"><span class="logo" style="margin-bottom:14px"><i class="dot"></i>CareCompanion</span>
+    <header class="app-mob-bar">
+      <button type="button" id="appSideOpenBtn" class="nav-burger" aria-label="Open app menu" aria-controls="appSide" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <span class="logo" style="font-size:1.2rem"><i class="dot"></i>CareCompanion</span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+    </header>
+    <div id="sideBackdrop" class="side-backdrop" aria-hidden="true"></div>
+    <button type="button" id="sideReopenBtn" class="side-reopen" aria-label="Open sidebar" title="Open sidebar">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <div class="app" id="appLayout">
+      <aside class="side" id="appSide" aria-label="App navigation">
+        <div class="side-head">
+          <span class="logo"><i class="dot"></i>CareCompanion</span>
+          <button type="button" id="sideToggleBtn" class="side-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
         <button class="t on" data-tab="home">Home</button><button class="t" data-tab="chat">Assistant</button><button
           class="t" data-tab="rem">Reminders</button><button class="t" data-tab="well">Wellness</button><button
           class="t" data-tab="tools">Health tools</button><button class="t" data-tab="rec">Records</button>
@@ -421,6 +463,12 @@
             <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
             <button class="btn ghost sm" id="aboutBackBtn" data-go="landing">&larr; Back to Home</button>
             <button class="btn sun sm" id="aboutActionBtn" data-go="auth">Get Started</button>
+          </div>
+          <div class="nav-mob-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+            <button class="nav-burger" type="button" data-nav-open aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
           </div>
         </div>
       </header>

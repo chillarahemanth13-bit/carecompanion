@@ -248,6 +248,16 @@ function updateLandingNav() {
       gateAuthBtn.dataset.go = 'auth';
     }
   }
+  const drawerAuthBtn = $('#drawerAuthBtn');
+  if (drawerAuthBtn) {
+    if (isLoggedIn) {
+      drawerAuthBtn.textContent = 'Open App';
+      drawerAuthBtn.dataset.go = 'app';
+    } else {
+      drawerAuthBtn.textContent = 'Sign in';
+      drawerAuthBtn.dataset.go = 'auth';
+    }
+  }
 }
 
 const show = id => {
@@ -1639,6 +1649,93 @@ function setupAuthListener() {
   });
 }
 
+// ── Collapsible Nav & App Sidebars ────────────────────────────────
+function initDrawers() {
+  const navDrawer = $('#navDrawer');
+  const navBackdrop = $('#navDrawerBackdrop');
+  const navClose = $('#navDrawerClose');
+  const drawerGuest = $('#drawerGuestBtn');
+  const openBtns = $$('[data-nav-open]');
+
+  const setNavOpen = open => {
+    if (!navDrawer || !navBackdrop) return;
+    navDrawer.classList.toggle('open', open);
+    navBackdrop.classList.toggle('open', open);
+    navDrawer.setAttribute('aria-hidden', String(!open));
+    openBtns.forEach(b => b.setAttribute('aria-expanded', String(open)));
+  };
+
+  openBtns.forEach(b => b.addEventListener('click', () => setNavOpen(true)));
+  if (navClose) navClose.addEventListener('click', () => setNavOpen(false));
+  if (navBackdrop) navBackdrop.addEventListener('click', () => setNavOpen(false));
+  if (navDrawer) {
+    navDrawer.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => setNavOpen(false));
+    });
+  }
+  if (drawerGuest) {
+    drawerGuest.addEventListener('click', () => {
+      setNavOpen(false);
+      loginAsGuest();
+    });
+  }
+
+  // App sidebar (mobile drawer + desktop collapse)
+  const appView = $('#app');
+  const appLayout = $('#appLayout');
+  const appSide = $('#appSide');
+  const sideBackdrop = $('#sideBackdrop');
+  const appSideOpen = $('#appSideOpenBtn');
+  const sideToggle = $('#sideToggleBtn');
+  const sideReopen = $('#sideReopenBtn');
+
+  const setAppSideMobile = open => {
+    if (!appSide || !sideBackdrop) return;
+    appSide.classList.toggle('open', open);
+    sideBackdrop.classList.toggle('open', open);
+    if (appSideOpen) appSideOpen.setAttribute('aria-expanded', String(open));
+  };
+
+  if (appSideOpen) appSideOpen.addEventListener('click', () => setAppSideMobile(true));
+  if (sideBackdrop) sideBackdrop.addEventListener('click', () => setAppSideMobile(false));
+
+  if (sideToggle) {
+    sideToggle.addEventListener('click', () => {
+      if (window.innerWidth <= 820) {
+        setAppSideMobile(false);
+      } else if (appLayout && appView) {
+        appLayout.classList.add('side-collapsed');
+        appView.classList.add('has-collapsed-side');
+      }
+    });
+  }
+
+  if (sideReopen) {
+    sideReopen.addEventListener('click', () => {
+      if (appLayout && appView) {
+        appLayout.classList.remove('side-collapsed');
+        appView.classList.remove('has-collapsed-side');
+      }
+    });
+  }
+
+  if (appSide) {
+    appSide.querySelectorAll('button.t[data-tab], button.t[data-go], #out').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.innerWidth <= 820) setAppSideMobile(false);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      setNavOpen(false);
+      setAppSideMobile(false);
+    }
+  });
+}
+
 initTheme();
+initDrawers();
 checkFirebaseStatusBanner();
 setupAuthListener();
