@@ -23,6 +23,34 @@ let auth = window.CareCompanionFirebase ? window.CareCompanionFirebase.getAuth()
 let db = window.CareCompanionFirebase ? window.CareCompanionFirebase.getDb() : null;
 let currentUser = null;
 let currentChatSessionId = null;
+let userInitiatedSignIn = false;
+
+// ── Theme (Light / Dark) ──────────────────────────────────────────
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('cc_theme', isDark ? 'dark' : 'light');
+  const sunSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const moonSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  $$('[data-theme-toggle]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    const label = btn.dataset.themeLabel ? `<span class="theme-toggle-text">${isDark ? 'Light mode' : 'Dark mode'}</span>` : '';
+    btn.innerHTML = (isDark ? sunSvg : moonSvg) + label;
+  });
+}
+
+function initTheme() {
+  const saved = localStorage.getItem('cc_theme');
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
+  $$('[data-theme-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  });
+}
 
 function refreshFirebaseRefs() {
   if (window.CareCompanionFirebase) {
@@ -198,11 +226,37 @@ async function callGemini(userMessage) {
   }
 }
 
+function updateLandingNav() {
+  const isLoggedIn = Boolean(currentUser || (S && S.user && S.user !== 'Friend' && S.email));
+  const navAuthBtn = $('#landingNavAuthBtn');
+  const gateAuthBtn = $('#landingGateAuthBtn');
+  if (navAuthBtn) {
+    if (isLoggedIn) {
+      navAuthBtn.textContent = 'Open App';
+      navAuthBtn.dataset.go = 'app';
+    } else {
+      navAuthBtn.textContent = 'Sign in';
+      navAuthBtn.dataset.go = 'auth';
+    }
+  }
+  if (gateAuthBtn) {
+    if (isLoggedIn) {
+      gateAuthBtn.textContent = 'Open Health Dashboard';
+      gateAuthBtn.dataset.go = 'app';
+    } else {
+      gateAuthBtn.textContent = 'Log in or sign up';
+      gateAuthBtn.dataset.go = 'auth';
+    }
+  }
+}
+
 const show = id => {
   $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
   window.scrollTo(0, 0);
   if (id === 'about') {
     updateAboutNav();
+  } else if (id === 'landing') {
+    updateLandingNav();
   }
 };
 
@@ -248,7 +302,13 @@ document.addEventListener('click', e => {
   const target = e.target.closest('[data-go]');
   if (target) {
     e.preventDefault();
-    show(target.dataset.go);
+    if (target.dataset.go === 'app') {
+      if (S.user) enter();
+      else if (currentUser) show('welcome');
+      else show('auth');
+    } else {
+      show(target.dataset.go);
+    }
   }
 });
 
@@ -365,6 +425,7 @@ $('#authgo').onclick = async () => {
 
       show('welcome');
     } else {
+      userInitiatedSignIn = true;
       const cred = await auth.signInWithEmailAndPassword(em, pw);
       currentUser = cred.user;
       S.email = em;
@@ -1561,16 +1622,23 @@ function setupAuthListener() {
         console.warn('Could not retrieve Firestore user record:', err);
       }
 
-      if (S.user) {
-        enter();
+      if (userInitiatedSignIn) {
+        userInitiatedSignIn = false;
+        if (S.user) {
+          enter();
+        } else {
+          show('welcome');
+        }
       } else {
-        show('welcome');
+        updateLandingNav();
       }
     } else {
       currentUser = null;
+      updateLandingNav();
     }
   });
 }
 
+initTheme();
 checkFirebaseStatusBanner();
 setupAuthListener();

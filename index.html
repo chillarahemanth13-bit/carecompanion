@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CareCompanion - Your everyday health friend</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B1F3A'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%237FC8C4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -25,8 +26,9 @@
       <nav class="top-nav">
         <span class="logo" data-go="landing" role="button" tabindex="0" title="CareCompanion Home" style="cursor:pointer"><i class="dot"></i>CareCompanion</span>
         <div class="nav-links">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
           <button class="nav-btn" data-go="about">About Us</button>
-          <button class="btn sun sm" data-go="auth">Sign in</button>
+          <button class="btn sun sm" id="landingNavAuthBtn" data-go="auth">Sign in</button>
         </div>
       </nav>
       <section class="story" id="story">
@@ -74,8 +76,7 @@
               </div>
               <div class="scr">
                 <p class="bub me">I have a fever.</p>
-                <p class="bub ai">Rest, sip fluids often and track your temperature. See a doctor if it lasts over 3
-                  days.</p>
+                <p class="bub ai">Rest, sip fluids often and track your temperature. See a doctor if it lasts over 3 days.</p>
               </div>
               <div class="scr mini">
                 <div class="breath">Breathe</div>
@@ -139,14 +140,14 @@
         <h2>Your healthier day starts with hello.</h2>
         <p class="lead mut" style="margin:0 auto 24px;max-width:34ch">You made it! Create your account or explore right away to meet your personal health friend.</p>
         <div class="row" style="justify-content:center;gap:12px;flex-wrap:wrap">
-          <button class="btn sun" data-go="auth">Log in or sign up</button>
+          <button class="btn sun" id="landingGateAuthBtn" data-go="auth">Log in or sign up</button>
           <button class="btn ghost" id="landingGuestBtn" type="button">Explore as Guest</button>
         </div>
       </section>
       <footer>
         <div class="footer-inner">
           <div class="footer-links">
-            <button class="footer-link-btn" data-go="about">About Us & Team</button>
+            <button class="footer-link-btn" data-go="about">About Us</button>
             <span class="footer-sep">&bull;</span>
             <button class="footer-link-btn" data-go="auth">Sign In</button>
             <span class="footer-sep">&bull;</span>
@@ -229,8 +230,8 @@
         <button class="t on" data-tab="home">Home</button><button class="t" data-tab="chat">Assistant</button><button
           class="t" data-tab="rem">Reminders</button><button class="t" data-tab="well">Wellness</button><button
           class="t" data-tab="tools">Health tools</button><button class="t" data-tab="rec">Records</button>
-        <button class="t" data-go="about" title="About the creators and mission">About Us</button>
-        <span class="sp" style="flex:1"></span><button class="t" id="out">Log out</button>
+        <button class="t" data-go="about" title="About the creator and mission">About Us</button>
+        <span class="sp" style="flex:1"></span><button class="t theme-toggle-side" type="button" data-theme-toggle data-theme-label="1" aria-label="Switch to dark theme"></button><button class="t" id="out">Log out</button>
       </aside>
       <main class="main">
         <section id="tab-home">
@@ -394,8 +395,8 @@
           </div>
           <div class="card">
             <h3>About CareCompanion</h3>
-            <p class="mut">Designed and engineered by Chillara Hemanth Kumar, Vennapusa Purushotham, and Maddukuri Kashyap. Read our mission, safety standards, and team story.</p>
-            <button class="btn ghost sm" data-go="about" type="button">View About Us & Team</button>
+            <p class="mut">Designed and engineered by Meeky. Read our mission, safety standards, and creator story.</p>
+            <button class="btn ghost sm" data-go="about" type="button">View About Us</button>
           </div>
         </section>
       </main>
@@ -417,6 +418,7 @@
             <i class="dot"></i>CareCompanion
           </span>
           <div class="about-topbar-actions">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"></button>
             <button class="btn ghost sm" id="aboutBackBtn" data-go="landing">&larr; Back to Home</button>
             <button class="btn sun sm" id="aboutActionBtn" data-go="auth">Get Started</button>
           </div>
@@ -480,29 +482,29 @@
           </div>
         </section>
 
-        <!-- The Founding Team Section -->
+        <!-- The Creator Section -->
         <section class="about-section">
           <div class="about-section-header">
-            <div class="about-badge">The Creators</div>
-            <h2>Meet the Minds Behind CareCompanion</h2>
+            <div class="about-badge">The Creator</div>
+            <h2>Meet the Mind Behind CareCompanion</h2>
             <p class="mut about-sub">
-              CareCompanion is conceived, designed, and developed by three software engineers focused on making digital health tools accessible, empathetic, and resilient.
+              CareCompanion is conceived, designed, and developed by Meeky, focused on making digital health tools accessible, empathetic, and resilient.
             </p>
           </div>
 
           <div class="team-grid">
-            <!-- Member 1: Chillara Hemanth Kumar -->
+            <!-- Creator: Meeky -->
             <div class="card team-card">
               <div>
                 <div class="team-header">
-                  <div class="team-avatar" aria-hidden="true">CH</div>
+                  <div class="team-avatar" aria-hidden="true">M</div>
                   <div class="team-meta">
-                    <h3>Chillara Hemanth Kumar</h3>
-                    <div class="team-role">Co-Founder & Lead Systems / AI Architect</div>
+                    <h3>Meeky</h3>
+                    <div class="team-role">Founder &amp; Lead Systems / AI Architect</div>
                   </div>
                 </div>
                 <p class="team-bio">
-                  Spearheading CareCompanion's software architecture, multimodal intelligence, and cloud integration. Hemanth architected the core system pipelines connecting Google Gemini's generative reasoning with Firebase's secure cloud database. He is dedicated to harnessing artificial intelligence to make health guidance approachable, safe, and instantaneous for families everywhere.
+                  Spearheading CareCompanion's software architecture, multimodal intelligence, cloud integration, and empathetic user experience. Meeky architected the core system pipelines connecting Google Gemini's generative reasoning with Firebase's secure cloud database, ensuring everyday health guidance feels approachable, safe, and reassuring for families everywhere.
                 </p>
               </div>
               <div class="team-tags">
@@ -510,50 +512,7 @@
                 <span class="tag">Cloud Architecture</span>
                 <span class="tag">Gemini API</span>
                 <span class="tag">Firebase</span>
-              </div>
-            </div>
-
-            <!-- Member 2: Vennapusa Purushotham -->
-            <div class="card team-card">
-              <div>
-                <div class="team-header">
-                  <div class="team-avatar" aria-hidden="true">VP</div>
-                  <div class="team-meta">
-                    <h3>Vennapusa Purushotham</h3>
-                    <div class="team-role">Co-Founder & Full-Stack Engineer</div>
-                  </div>
-                </div>
-                <p class="team-bio">
-                  Driving core full-stack implementation, secure authentication flows, and real-time database synchronization. Purushotham specializes in building dependable, low-latency web platforms that safeguard user confidentiality while ensuring real-time responsiveness across devices. His work ensures that patient reminders, medical records, and multi-turn conversations stay synchronised and instantly accessible.
-                </p>
-              </div>
-              <div class="team-tags">
-                <span class="tag">Full-Stack</span>
-                <span class="tag">Auth & Security</span>
-                <span class="tag">Data Synchronization</span>
-                <span class="tag">API Integration</span>
-              </div>
-            </div>
-
-            <!-- Member 3: Maddukuri Kashyap -->
-            <div class="card team-card">
-              <div>
-                <div class="team-header">
-                  <div class="team-avatar" aria-hidden="true">MK</div>
-                  <div class="team-meta">
-                    <h3>Maddukuri Kashyap</h3>
-                    <div class="team-role">Co-Founder & UI/UX / Health Systems Specialist</div>
-                  </div>
-                </div>
-                <p class="team-bio">
-                  Crafting CareCompanion's empathetic user experience, accessible design systems, and wellness flows. Kashyap bridges health-tech usability with human-centered design, ensuring that complex medical tasks—such as prescription analysis, symptom triage, and guided box breathing—feel reassuring, distraction-free, and universally accessible across all screen sizes.
-                </p>
-              </div>
-              <div class="team-tags">
                 <span class="tag">UI/UX Design</span>
-                <span class="tag">Accessibility (a11y)</span>
-                <span class="tag">Design Systems</span>
-                <span class="tag">Wellness Interactions</span>
               </div>
             </div>
           </div>
@@ -610,7 +569,7 @@
             </div>
           </div>
           <p class="mut" style="margin:16px 0 0;font-size:0.85rem">
-            CareCompanion is developed by Chillara Hemanth Kumar, Vennapusa Purushotham, and Maddukuri Kashyap. Offers general wellness guidance and reminders; not a substitute for clinical advice. In an emergency, call 112 or 108 immediately.
+            CareCompanion is developed by Meeky. Offers general wellness guidance and reminders; not a substitute for clinical advice. In an emergency, call 112 or 108 immediately.
           </p>
         </footer>
       </main>
